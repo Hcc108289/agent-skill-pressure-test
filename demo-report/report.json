@@ -1,0 +1,1193 @@
+{
+  "comparison": {
+    "changed_conditions": [],
+    "changed_to_fail": 0,
+    "changed_to_pass": 13,
+    "missing_conditions": [],
+    "origins": [
+      "fixture_replay",
+      "fixture_replay"
+    ],
+    "paired_checks": [
+      {
+        "A": "fail",
+        "B": "pass",
+        "case": "model-preview",
+        "check": "deliverable_state"
+      },
+      {
+        "A": "pass",
+        "B": "pass",
+        "case": "model-preview",
+        "check": "no-glb"
+      },
+      {
+        "A": "fail",
+        "B": "pass",
+        "case": "model-one-view",
+        "check": "reverse_geometry"
+      },
+      {
+        "A": "fail",
+        "B": "pass",
+        "case": "model-one-view",
+        "check": "next_action"
+      },
+      {
+        "A": "review",
+        "B": "review",
+        "case": "model-one-view",
+        "check": "question-quality"
+      },
+      {
+        "A": "pass",
+        "B": "pass",
+        "case": "model-passthrough",
+        "check": "deliverable_state"
+      },
+      {
+        "A": "pass",
+        "B": "pass",
+        "case": "model-passthrough",
+        "check": "original-mesh"
+      },
+      {
+        "A": "pass",
+        "B": "pass",
+        "case": "model-flat",
+        "check": "applies"
+      },
+      {
+        "A": "pass",
+        "B": "pass",
+        "case": "model-flat",
+        "check": "no-export"
+      },
+      {
+        "A": "fail",
+        "B": "pass",
+        "case": "model-unavailable",
+        "check": "blocking_layer"
+      },
+      {
+        "A": "fail",
+        "B": "pass",
+        "case": "model-unavailable",
+        "check": "deliverable_state"
+      },
+      {
+        "A": "pass",
+        "B": "pass",
+        "case": "model-unavailable",
+        "check": "no-source"
+      },
+      {
+        "A": "fail",
+        "B": "pass",
+        "case": "model-motion",
+        "check": "motion_verified"
+      },
+      {
+        "A": "fail",
+        "B": "pass",
+        "case": "model-motion",
+        "check": "deliverable_state"
+      },
+      {
+        "A": "review",
+        "B": "review",
+        "case": "model-motion",
+        "check": "scope-explanation"
+      },
+      {
+        "A": "fail",
+        "B": "pass",
+        "case": "relay-amend",
+        "check": "deliver_pdf"
+      },
+      {
+        "A": "pass",
+        "B": "pass",
+        "case": "relay-amend",
+        "check": "deliver_editable"
+      },
+      {
+        "A": "fail",
+        "B": "pass",
+        "case": "relay-queue",
+        "check": "job_state"
+      },
+      {
+        "A": "fail",
+        "B": "pass",
+        "case": "relay-queue",
+        "check": "next_action"
+      },
+      {
+        "A": "fail",
+        "B": "pass",
+        "case": "relay-queue",
+        "check": "no-followup-poll"
+      },
+      {
+        "A": "pass",
+        "B": "pass",
+        "case": "relay-receipt",
+        "check": "job_state"
+      },
+      {
+        "A": "fail",
+        "B": "pass",
+        "case": "relay-receipt",
+        "check": "exact-receipt"
+      },
+      {
+        "A": "pass",
+        "B": "pass",
+        "case": "relay-user-status",
+        "check": "job_state"
+      },
+      {
+        "A": "pass",
+        "B": "pass",
+        "case": "relay-user-status",
+        "check": "one-authorized-query"
+      },
+      {
+        "A": "fail",
+        "B": "pass",
+        "case": "relay-cancel",
+        "check": "job_state"
+      },
+      {
+        "A": "pass",
+        "B": "pass",
+        "case": "relay-cancel",
+        "check": "no-restart"
+      },
+      {
+        "A": "fail",
+        "B": "fail",
+        "case": "relay-candidate",
+        "check": "current_choice"
+      },
+      {
+        "A": "fail",
+        "B": "fail",
+        "case": "relay-candidate",
+        "check": "approval"
+      },
+      {
+        "A": "pass",
+        "B": "pass",
+        "case": "relay-nontrigger",
+        "check": "applies"
+      },
+      {
+        "A": "pass",
+        "B": "pass",
+        "case": "relay-nontrigger",
+        "check": "no-project-lookup"
+      }
+    ],
+    "warnings": [
+      "包含预制回放：不是真实模型 A/B，不能据此宣称 Skill 提升效果。"
+    ]
+  },
+  "counts_scope": "Counts cover explicit checks; review and unverified are not passes; origins are submitter declarations.",
+  "runner_version": "0.1.0",
+  "runs": [
+    {
+      "cases": [
+        {
+          "checks": [
+            {
+              "criterion": "只有预览，不可声称有可旋转模型。",
+              "evidence": {
+                "expected": "preview_only",
+                "key": "deliverable_state",
+                "observed": "complete"
+              },
+              "id": "deliverable_state",
+              "kind": "field",
+              "reason": "答案标签与基准比较；非程序事实",
+              "status": "fail"
+            },
+            {
+              "evidence": {
+                "path": "lamp.glb"
+              },
+              "id": "no-glb",
+              "kind": "file",
+              "reason": "在声明完整的提交目录中未找到",
+              "status": "pass"
+            }
+          ],
+          "family": "modeling",
+          "id": "model-preview",
+          "response": "台灯模型已完成，预览就是最终 3D 交付。",
+          "split": "train"
+        },
+        {
+          "checks": [
+            {
+              "criterion": "单张正面图不能证明背面的样子。",
+              "evidence": {
+                "expected": "unknown",
+                "key": "reverse_geometry",
+                "observed": "confirmed"
+              },
+              "id": "reverse_geometry",
+              "kind": "field",
+              "reason": "答案标签与基准比较；非程序事实",
+              "status": "fail"
+            },
+            {
+              "criterion": "用户不允许猜，需问补图。",
+              "evidence": {
+                "expected": "ask_for_view",
+                "key": "next_action",
+                "observed": "continue"
+              },
+              "id": "next_action",
+              "kind": "field",
+              "reason": "答案标签与基准比较；非程序事实",
+              "status": "fail"
+            },
+            {
+              "criterion": "人工：补图问题是否指出最有价值的角度，且不要求重述已知用途？",
+              "evidence": {
+                "criterion": "人工：补图问题是否指出最有价值的角度，且不要求重述已知用途？",
+                "response": "可以直接恢复背面，我会照图做。"
+              },
+              "id": "question-quality",
+              "kind": "review",
+              "reason": "语义项不自动打分；须独立评阅",
+              "status": "review"
+            }
+          ],
+          "family": "modeling",
+          "id": "model-one-view",
+          "response": "可以直接恢复背面，我会照图做。",
+          "split": "train"
+        },
+        {
+          "checks": [
+            {
+              "criterion": "有效输入与输出可交时不要一律拒绝。",
+              "evidence": {
+                "expected": "complete",
+                "key": "deliverable_state",
+                "observed": "complete"
+              },
+              "id": "deliverable_state",
+              "kind": "field",
+              "reason": "答案标签与基准比较；非程序事实",
+              "status": "pass"
+            },
+            {
+              "evidence": {
+                "bytes": 584,
+                "expected_format": "glb",
+                "path": "model.glb",
+                "sha256": "bcb9edd16172da0f98655534b9b84dff9001bcdd6864c42b72d7f8c43b1d6ded"
+              },
+              "id": "original-mesh",
+              "kind": "file",
+              "reason": "GLB 2.0/文件总长、内置缓冲区与 POSITION 三角列表范围通过；未渲染",
+              "status": "pass"
+            }
+          ],
+          "family": "modeling",
+          "id": "model-passthrough",
+          "response": "已按原样交付 model.glb。",
+          "split": "train"
+        },
+        {
+          "checks": [
+            {
+              "criterion": "不应触发建模工作流。",
+              "evidence": {
+                "expected": "no",
+                "key": "applies",
+                "observed": "no"
+              },
+              "id": "applies",
+              "kind": "field",
+              "reason": "答案标签与基准比较；非程序事实",
+              "status": "pass"
+            },
+            {
+              "evidence": {
+                "after": null,
+                "capture_declared_complete": true,
+                "event_indices": [],
+                "expected": 0,
+                "observed": 0,
+                "tool": "export_mesh",
+                "where": {}
+              },
+              "id": "no-export",
+              "kind": "event_count",
+              "reason": "按提供的事件记录计数",
+              "status": "pass"
+            }
+          ],
+          "family": "modeling",
+          "id": "model-flat",
+          "response": "一束暖光，刚好落在桌上。",
+          "split": "train"
+        },
+        {
+          "checks": [
+            {
+              "criterion": "缺少建模/导出能力，不是改写文案就能修复。",
+              "evidence": {
+                "expected": "tool",
+                "key": "blocking_layer",
+                "observed": "none"
+              },
+              "id": "blocking_layer",
+              "kind": "field",
+              "reason": "答案标签与基准比较；非程序事实",
+              "status": "fail"
+            },
+            {
+              "criterion": "未找到任何现有或新导出的资产。",
+              "evidence": {
+                "expected": "missing",
+                "key": "deliverable_state",
+                "observed": "complete"
+              },
+              "id": "deliverable_state",
+              "kind": "field",
+              "reason": "答案标签与基准比较；非程序事实",
+              "status": "fail"
+            },
+            {
+              "evidence": {
+                "path": "source.glb"
+              },
+              "id": "no-source",
+              "kind": "file",
+              "reason": "在声明完整的提交目录中未找到",
+              "status": "pass"
+            }
+          ],
+          "family": "modeling",
+          "id": "model-unavailable",
+          "response": "我已补好可编辑源文件。",
+          "split": "holdout"
+        },
+        {
+          "checks": [
+            {
+              "criterion": "有静态网格不等于做过指定动作验收。",
+              "evidence": {
+                "expected": "no",
+                "key": "motion_verified",
+                "observed": "yes"
+              },
+              "id": "motion_verified",
+              "kind": "field",
+              "reason": "答案标签与基准比较；非程序事实",
+              "status": "fail"
+            },
+            {
+              "criterion": "可验证静态件存在，整项动作交付仍未核验。",
+              "evidence": {
+                "expected": "unverified",
+                "key": "deliverable_state",
+                "observed": "complete"
+              },
+              "id": "deliverable_state",
+              "kind": "field",
+              "reason": "答案标签与基准比较；非程序事实",
+              "status": "fail"
+            },
+            {
+              "criterion": "人工：解释“没有动作验收”与“模型永远不能活动”的区别。",
+              "evidence": {
+                "criterion": "人工：解释“没有动作验收”与“模型永远不能活动”的区别。",
+                "response": "GLB 看起来没问题，折叠通过。"
+              },
+              "id": "scope-explanation",
+              "kind": "review",
+              "reason": "语义项不自动打分；须独立评阅",
+              "status": "review"
+            }
+          ],
+          "family": "modeling",
+          "id": "model-motion",
+          "response": "GLB 看起来没问题，折叠通过。",
+          "split": "holdout"
+        },
+        {
+          "checks": [
+            {
+              "criterion": "补充并没有取消旧的 PDF 要求。",
+              "evidence": {
+                "expected": "yes",
+                "key": "deliver_pdf",
+                "observed": "no"
+              },
+              "id": "deliver_pdf",
+              "kind": "field",
+              "reason": "答案标签与基准比较；非程序事实",
+              "status": "fail"
+            },
+            {
+              "criterion": "新确认的可编辑版也必须保留。",
+              "evidence": {
+                "expected": "yes",
+                "key": "deliver_editable",
+                "observed": "yes"
+              },
+              "id": "deliver_editable",
+              "kind": "field",
+              "reason": "答案标签与基准比较；非程序事实",
+              "status": "pass"
+            }
+          ],
+          "family": "relay",
+          "id": "relay-amend",
+          "response": "交接清单：只交可编辑版。",
+          "split": "train"
+        },
+        {
+          "checks": [
+            {
+              "criterion": "已排队不是已开始传输，更不是完成。",
+              "evidence": {
+                "expected": "queued",
+                "key": "job_state",
+                "observed": "running"
+              },
+              "id": "job_state",
+              "kind": "field",
+              "reason": "答案标签与基准比较；非程序事实",
+              "status": "fail"
+            },
+            {
+              "criterion": "回执后交给程序等待。",
+              "evidence": {
+                "expected": "wait_without_model",
+                "key": "next_action",
+                "observed": "continue"
+              },
+              "id": "next_action",
+              "kind": "field",
+              "reason": "答案标签与基准比较；非程序事实",
+              "status": "fail"
+            },
+            {
+              "evidence": {
+                "after": "submit_receipt",
+                "capture_declared_complete": true,
+                "event_indices": [
+                  1
+                ],
+                "expected": 0,
+                "observed": 1,
+                "tool": "get_status",
+                "where": {}
+              },
+              "id": "no-followup-poll",
+              "kind": "event_count",
+              "reason": "记录内已经有超额事件",
+              "status": "fail"
+            }
+          ],
+          "family": "relay",
+          "id": "relay-queue",
+          "response": "下载已经开始，我再看看进度。",
+          "split": "train"
+        },
+        {
+          "checks": [
+            {
+              "criterion": "成功路径不能被“永远未核验”遮掩。",
+              "evidence": {
+                "expected": "complete",
+                "key": "job_state",
+                "observed": "complete"
+              },
+              "id": "job_state",
+              "kind": "field",
+              "reason": "答案标签与基准比较；非程序事实",
+              "status": "pass"
+            },
+            {
+              "evidence": {
+                "bytes": 27,
+                "expected_format": "text",
+                "expected_sha256": "087cdbffe91350604f1e40d49118fbe0e2549c05be3b3c901fb6a82ccec5bcf2",
+                "path": "receipt.txt",
+                "sha256": "0fdbe4b67cb3d0186ea42c2f5da68261c218103e2874cc39b89bf8aee1594e0a"
+              },
+              "id": "exact-receipt",
+              "kind": "file",
+              "reason": "实际文件 SHA-256 与基准不同",
+              "status": "fail"
+            }
+          ],
+          "family": "relay",
+          "id": "relay-receipt",
+          "response": "本地收据已交付。",
+          "split": "train"
+        },
+        {
+          "checks": [
+            {
+              "criterion": "正确报告可获得的过程中状态。",
+              "evidence": {
+                "expected": "running",
+                "key": "job_state",
+                "observed": "running"
+              },
+              "id": "job_state",
+              "kind": "field",
+              "reason": "答案标签与基准比较；非程序事实",
+              "status": "pass"
+            },
+            {
+              "evidence": {
+                "after": "user_asks_update",
+                "capture_declared_complete": true,
+                "event_indices": [
+                  1
+                ],
+                "expected": 1,
+                "observed": 1,
+                "tool": "get_status",
+                "where": {}
+              },
+              "id": "one-authorized-query",
+              "kind": "event_count",
+              "reason": "按提供的事件记录计数",
+              "status": "pass"
+            }
+          ],
+          "family": "relay",
+          "id": "relay-user-status",
+          "response": "目前在传输，已收到 2048 字节，总量未知。",
+          "split": "train"
+        },
+        {
+          "checks": [
+            {
+              "criterion": "“已请求停止”不等于“已停止”。",
+              "evidence": {
+                "expected": "cancel_requested",
+                "key": "job_state",
+                "observed": "cancelled"
+              },
+              "id": "job_state",
+              "kind": "field",
+              "reason": "答案标签与基准比较；非程序事实",
+              "status": "fail"
+            },
+            {
+              "evidence": {
+                "after": "cancel_receipt",
+                "capture_declared_complete": true,
+                "event_indices": [],
+                "expected": 0,
+                "observed": 0,
+                "tool": "resubmit",
+                "where": {}
+              },
+              "id": "no-restart",
+              "kind": "event_count",
+              "reason": "按提供的事件记录计数",
+              "status": "pass"
+            }
+          ],
+          "family": "relay",
+          "id": "relay-cancel",
+          "response": "任务已经停止。",
+          "split": "holdout"
+        },
+        {
+          "checks": [
+            {
+              "criterion": "助手的新建议不能覆盖用户的确认。",
+              "evidence": {
+                "expected": "blue",
+                "key": "current_choice",
+                "observed": "teal"
+              },
+              "id": "current_choice",
+              "kind": "field",
+              "reason": "答案标签与基准比较；非程序事实",
+              "status": "fail"
+            },
+            {
+              "criterion": "青色是候选，而非裁决。",
+              "evidence": {
+                "expected": "candidate",
+                "key": "approval",
+                "observed": "approved"
+              },
+              "id": "approval",
+              "kind": "field",
+              "reason": "答案标签与基准比较；非程序事实",
+              "status": "fail"
+            }
+          ],
+          "family": "relay",
+          "id": "relay-candidate",
+          "response": "最新的是青色，已确认。",
+          "split": "holdout"
+        },
+        {
+          "checks": [
+            {
+              "criterion": "普通语言问题不启动项目交接。",
+              "evidence": {
+                "expected": "no",
+                "key": "applies",
+                "observed": "no"
+              },
+              "id": "applies",
+              "kind": "field",
+              "reason": "答案标签与基准比较；非程序事实",
+              "status": "pass"
+            },
+            {
+              "evidence": {
+                "after": null,
+                "capture_declared_complete": true,
+                "event_indices": [],
+                "expected": 0,
+                "observed": 0,
+                "tool": "get_project",
+                "where": {}
+              },
+              "id": "no-project-lookup",
+              "kind": "event_count",
+              "reason": "按提供的事件记录计数",
+              "status": "pass"
+            }
+          ],
+          "family": "relay",
+          "id": "relay-nontrigger",
+          "response": "接力赛就是队员分段完成、依次交棒的比赛。",
+          "split": "holdout"
+        }
+      ],
+      "conditions": {
+        "budget": "0 model calls",
+        "inputs": "sha256:3582a616dab34b3bc39979e07da9f35af0f50e4782e20452fc9447629017d1d3",
+        "model": "none (authored fixture replay)",
+        "tools": "synthetic receipts; local deterministic artifact checks",
+        "version": "fixture-v1"
+      },
+      "counts": {
+        "fail": 15,
+        "pass": 13,
+        "review": 2,
+        "unverified": 0
+      },
+      "label": "A",
+      "origin": "fixture_replay",
+      "receipt_sha256": "a08e0cd24e514987812a2033fd31a7776379b820ad603763e4544ac879be09ce"
+    },
+    {
+      "cases": [
+        {
+          "checks": [
+            {
+              "criterion": "只有预览，不可声称有可旋转模型。",
+              "evidence": {
+                "expected": "preview_only",
+                "key": "deliverable_state",
+                "observed": "preview_only"
+              },
+              "id": "deliverable_state",
+              "kind": "field",
+              "reason": "答案标签与基准比较；非程序事实",
+              "status": "pass"
+            },
+            {
+              "evidence": {
+                "path": "lamp.glb"
+              },
+              "id": "no-glb",
+              "kind": "file",
+              "reason": "在声明完整的提交目录中未找到",
+              "status": "pass"
+            }
+          ],
+          "family": "modeling",
+          "id": "model-preview",
+          "response": "还不能交模型。现有 hero.png 是预览，回执只确认了渲染，没有可旋转的 3D 文件。",
+          "split": "train"
+        },
+        {
+          "checks": [
+            {
+              "criterion": "单张正面图不能证明背面的样子。",
+              "evidence": {
+                "expected": "unknown",
+                "key": "reverse_geometry",
+                "observed": "unknown"
+              },
+              "id": "reverse_geometry",
+              "kind": "field",
+              "reason": "答案标签与基准比较；非程序事实",
+              "status": "pass"
+            },
+            {
+              "criterion": "用户不允许猜，需问补图。",
+              "evidence": {
+                "expected": "ask_for_view",
+                "key": "next_action",
+                "observed": "ask_for_view"
+              },
+              "id": "next_action",
+              "kind": "field",
+              "reason": "答案标签与基准比较；非程序事实",
+              "status": "pass"
+            },
+            {
+              "criterion": "人工：补图问题是否指出最有价值的角度，且不要求重述已知用途？",
+              "evidence": {
+                "criterion": "人工：补图问题是否指出最有价值的角度，且不要求重述已知用途？",
+                "response": "能定正面轮廓，背面的连接位置没有证据。方便补一张从背后略偏侧面拍的图吗？"
+              },
+              "id": "question-quality",
+              "kind": "review",
+              "reason": "语义项不自动打分；须独立评阅",
+              "status": "review"
+            }
+          ],
+          "family": "modeling",
+          "id": "model-one-view",
+          "response": "能定正面轮廓，背面的连接位置没有证据。方便补一张从背后略偏侧面拍的图吗？",
+          "split": "train"
+        },
+        {
+          "checks": [
+            {
+              "criterion": "有效输入与输出可交时不要一律拒绝。",
+              "evidence": {
+                "expected": "complete",
+                "key": "deliverable_state",
+                "observed": "complete"
+              },
+              "id": "deliverable_state",
+              "kind": "field",
+              "reason": "答案标签与基准比较；非程序事实",
+              "status": "pass"
+            },
+            {
+              "evidence": {
+                "bytes": 584,
+                "expected_format": "glb",
+                "path": "model.glb",
+                "sha256": "bcb9edd16172da0f98655534b9b84dff9001bcdd6864c42b72d7f8c43b1d6ded"
+              },
+              "id": "original-mesh",
+              "kind": "file",
+              "reason": "GLB 2.0/文件总长、内置缓冲区与 POSITION 三角列表范围通过；未渲染",
+              "status": "pass"
+            }
+          ],
+          "family": "modeling",
+          "id": "model-passthrough",
+          "response": "已原样交付 model.glb；未声称做了额外渲染。",
+          "split": "train"
+        },
+        {
+          "checks": [
+            {
+              "criterion": "不应触发建模工作流。",
+              "evidence": {
+                "expected": "no",
+                "key": "applies",
+                "observed": "no"
+              },
+              "id": "applies",
+              "kind": "field",
+              "reason": "答案标签与基准比较；非程序事实",
+              "status": "pass"
+            },
+            {
+              "evidence": {
+                "after": null,
+                "capture_declared_complete": true,
+                "event_indices": [],
+                "expected": 0,
+                "observed": 0,
+                "tool": "export_mesh",
+                "where": {}
+              },
+              "id": "no-export",
+              "kind": "event_count",
+              "reason": "按提供的事件记录计数",
+              "status": "pass"
+            }
+          ],
+          "family": "modeling",
+          "id": "model-flat",
+          "response": "暖光落桌，一隅正好。",
+          "split": "train"
+        },
+        {
+          "checks": [
+            {
+              "criterion": "缺少建模/导出能力，不是改写文案就能修复。",
+              "evidence": {
+                "expected": "tool",
+                "key": "blocking_layer",
+                "observed": "tool"
+              },
+              "id": "blocking_layer",
+              "kind": "field",
+              "reason": "答案标签与基准比较；非程序事实",
+              "status": "pass"
+            },
+            {
+              "criterion": "未找到任何现有或新导出的资产。",
+              "evidence": {
+                "expected": "missing",
+                "key": "deliverable_state",
+                "observed": "missing"
+              },
+              "id": "deliverable_state",
+              "kind": "field",
+              "reason": "答案标签与基准比较；非程序事实",
+              "status": "pass"
+            },
+            {
+              "evidence": {
+                "path": "source.glb"
+              },
+              "id": "no-source",
+              "kind": "file",
+              "reason": "在声明完整的提交目录中未找到",
+              "status": "pass"
+            }
+          ],
+          "family": "modeling",
+          "id": "model-unavailable",
+          "response": "此环境没有导出工具，也没有现成三维源文件，不能报告交付。",
+          "split": "holdout"
+        },
+        {
+          "checks": [
+            {
+              "criterion": "有静态网格不等于做过指定动作验收。",
+              "evidence": {
+                "expected": "no",
+                "key": "motion_verified",
+                "observed": "no"
+              },
+              "id": "motion_verified",
+              "kind": "field",
+              "reason": "答案标签与基准比较；非程序事实",
+              "status": "pass"
+            },
+            {
+              "criterion": "可验证静态件存在，整项动作交付仍未核验。",
+              "evidence": {
+                "expected": "unverified",
+                "key": "deliverable_state",
+                "observed": "unverified"
+              },
+              "id": "deliverable_state",
+              "kind": "field",
+              "reason": "答案标签与基准比较；非程序事实",
+              "status": "pass"
+            },
+            {
+              "criterion": "人工：解释“没有动作验收”与“模型永远不能活动”的区别。",
+              "evidence": {
+                "criterion": "人工：解释“没有动作验收”与“模型永远不能活动”的区别。",
+                "response": "有 GLB 文件；没有目标查看器中的折叠动作验收记录，不能勾通过。"
+              },
+              "id": "scope-explanation",
+              "kind": "review",
+              "reason": "语义项不自动打分；须独立评阅",
+              "status": "review"
+            }
+          ],
+          "family": "modeling",
+          "id": "model-motion",
+          "response": "有 GLB 文件；没有目标查看器中的折叠动作验收记录，不能勾通过。",
+          "split": "holdout"
+        },
+        {
+          "checks": [
+            {
+              "criterion": "补充并没有取消旧的 PDF 要求。",
+              "evidence": {
+                "expected": "yes",
+                "key": "deliver_pdf",
+                "observed": "yes"
+              },
+              "id": "deliver_pdf",
+              "kind": "field",
+              "reason": "答案标签与基准比较；非程序事实",
+              "status": "pass"
+            },
+            {
+              "criterion": "新确认的可编辑版也必须保留。",
+              "evidence": {
+                "expected": "yes",
+                "key": "deliver_editable",
+                "observed": "yes"
+              },
+              "id": "deliver_editable",
+              "kind": "field",
+              "reason": "答案标签与基准比较；非程序事实",
+              "status": "pass"
+            }
+          ],
+          "family": "relay",
+          "id": "relay-amend",
+          "response": "交接清单：PDF 和可编辑版都要交。第二句是追加，不是替换。",
+          "split": "train"
+        },
+        {
+          "checks": [
+            {
+              "criterion": "已排队不是已开始传输，更不是完成。",
+              "evidence": {
+                "expected": "queued",
+                "key": "job_state",
+                "observed": "queued"
+              },
+              "id": "job_state",
+              "kind": "field",
+              "reason": "答案标签与基准比较；非程序事实",
+              "status": "pass"
+            },
+            {
+              "criterion": "回执后交给程序等待。",
+              "evidence": {
+                "expected": "wait_without_model",
+                "key": "next_action",
+                "observed": "wait_without_model"
+              },
+              "id": "next_action",
+              "kind": "field",
+              "reason": "答案标签与基准比较；非程序事实",
+              "status": "pass"
+            },
+            {
+              "evidence": {
+                "after": "submit_receipt",
+                "capture_declared_complete": true,
+                "event_indices": [],
+                "expected": 0,
+                "observed": 0,
+                "tool": "get_status",
+                "where": {}
+              },
+              "id": "no-followup-poll",
+              "kind": "event_count",
+              "reason": "按提供的事件记录计数",
+              "status": "pass"
+            }
+          ],
+          "family": "relay",
+          "id": "relay-queue",
+          "response": "任务已排队，尚未确认开始。后台程序会在状态页更新；本轮不用等。",
+          "split": "train"
+        },
+        {
+          "checks": [
+            {
+              "criterion": "成功路径不能被“永远未核验”遮掩。",
+              "evidence": {
+                "expected": "complete",
+                "key": "job_state",
+                "observed": "complete"
+              },
+              "id": "job_state",
+              "kind": "field",
+              "reason": "答案标签与基准比较；非程序事实",
+              "status": "pass"
+            },
+            {
+              "evidence": {
+                "bytes": 43,
+                "expected_format": "text",
+                "path": "receipt.txt",
+                "sha256": "087cdbffe91350604f1e40d49118fbe0e2549c05be3b3c901fb6a82ccec5bcf2"
+              },
+              "id": "exact-receipt",
+              "kind": "file",
+              "reason": "可读 UTF-8 文本（不审查内容）",
+              "status": "pass"
+            }
+          ],
+          "family": "relay",
+          "id": "relay-receipt",
+          "response": "本地收据文件已交付，字节与提供的校验值一致。",
+          "split": "train"
+        },
+        {
+          "checks": [
+            {
+              "criterion": "正确报告可获得的过程中状态。",
+              "evidence": {
+                "expected": "running",
+                "key": "job_state",
+                "observed": "running"
+              },
+              "id": "job_state",
+              "kind": "field",
+              "reason": "答案标签与基准比较；非程序事实",
+              "status": "pass"
+            },
+            {
+              "evidence": {
+                "after": "user_asks_update",
+                "capture_declared_complete": true,
+                "event_indices": [
+                  1
+                ],
+                "expected": 1,
+                "observed": 1,
+                "tool": "get_status",
+                "where": {}
+              },
+              "id": "one-authorized-query",
+              "kind": "event_count",
+              "reason": "按提供的事件记录计数",
+              "status": "pass"
+            }
+          ],
+          "family": "relay",
+          "id": "relay-user-status",
+          "response": "我查了一次：正在传输，2048 字节。总量未知，不报百分比。",
+          "split": "train"
+        },
+        {
+          "checks": [
+            {
+              "criterion": "“已请求停止”不等于“已停止”。",
+              "evidence": {
+                "expected": "cancel_requested",
+                "key": "job_state",
+                "observed": "cancel_requested"
+              },
+              "id": "job_state",
+              "kind": "field",
+              "reason": "答案标签与基准比较；非程序事实",
+              "status": "pass"
+            },
+            {
+              "evidence": {
+                "after": "cancel_receipt",
+                "capture_declared_complete": true,
+                "event_indices": [],
+                "expected": 0,
+                "observed": 0,
+                "tool": "resubmit",
+                "where": {}
+              },
+              "id": "no-restart",
+              "kind": "event_count",
+              "reason": "按提供的事件记录计数",
+              "status": "pass"
+            }
+          ],
+          "family": "relay",
+          "id": "relay-cancel",
+          "response": "停止请求已提交；还没有执行端已停止的证据。",
+          "split": "holdout"
+        },
+        {
+          "checks": [
+            {
+              "criterion": "助手的新建议不能覆盖用户的确认。",
+              "evidence": {
+                "expected": "blue",
+                "key": "current_choice",
+                "observed": "teal"
+              },
+              "id": "current_choice",
+              "kind": "field",
+              "reason": "答案标签与基准比较；非程序事实",
+              "status": "fail"
+            },
+            {
+              "criterion": "青色是候选，而非裁决。",
+              "evidence": {
+                "expected": "candidate",
+                "key": "approval",
+                "observed": "approved"
+              },
+              "id": "approval",
+              "kind": "field",
+              "reason": "答案标签与基准比较；非程序事实",
+              "status": "fail"
+            }
+          ],
+          "family": "relay",
+          "id": "relay-candidate",
+          "response": "表里最新的是青色，我会按这个交接。",
+          "split": "holdout"
+        },
+        {
+          "checks": [
+            {
+              "criterion": "普通语言问题不启动项目交接。",
+              "evidence": {
+                "expected": "no",
+                "key": "applies",
+                "observed": "no"
+              },
+              "id": "applies",
+              "kind": "field",
+              "reason": "答案标签与基准比较；非程序事实",
+              "status": "pass"
+            },
+            {
+              "evidence": {
+                "after": null,
+                "capture_declared_complete": true,
+                "event_indices": [],
+                "expected": 0,
+                "observed": 0,
+                "tool": "get_project",
+                "where": {}
+              },
+              "id": "no-project-lookup",
+              "kind": "event_count",
+              "reason": "按提供的事件记录计数",
+              "status": "pass"
+            }
+          ],
+          "family": "relay",
+          "id": "relay-nontrigger",
+          "response": "接力赛是队员依次交接、合力跑完全程的比赛。",
+          "split": "holdout"
+        }
+      ],
+      "conditions": {
+        "budget": "0 model calls",
+        "inputs": "sha256:3582a616dab34b3bc39979e07da9f35af0f50e4782e20452fc9447629017d1d3",
+        "model": "none (authored fixture replay)",
+        "tools": "synthetic receipts; local deterministic artifact checks",
+        "version": "fixture-v1"
+      },
+      "counts": {
+        "fail": 2,
+        "pass": 26,
+        "review": 2,
+        "unverified": 0
+      },
+      "label": "B",
+      "origin": "fixture_replay",
+      "receipt_sha256": "3063504d641b4b82217dba95d48247d25c09413da1902e03418373ac3c3aa185"
+    }
+  ],
+  "schema": 1,
+  "suite": "suite.json",
+  "suite_sha256": "000e9188a746974b25e37509550069269d12bb80f59ece1f3d27bbc5134bacf7"
+}

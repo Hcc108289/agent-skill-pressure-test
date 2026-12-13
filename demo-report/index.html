@@ -1,0 +1,304 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'"><title>Skill 压力测试 · 证据报告</title><style>
+    :root{font-family:system-ui,"Noto Sans CJK SC","Microsoft YaHei",sans-serif;line-height:1.5;color:#172e29;background:#f4f5ef;color-scheme:light}*{box-sizing:border-box}body{margin:0}main{width:min(100%,850px);margin:auto;padding:20px 30px 35px}header{display:flex;gap:.5em;align-items:center;justify-content:space-between;border-bottom:1px solid #c9d1c7;padding:0 0 12px;font-size:12px;font-weight:650;color:#3a584d}header b{font-family:ui-monospace,monospace;letter-spacing:.08em;font-weight:600}.hero{padding:22px 0 0}.stamp,.flag{display:inline-block;font-size:13px;font-weight:720;border-radius:4px;padding:2px 8px}.stamp{color:#423c19;background:#ece8c5;border:1px solid #d6cfaa}.flag,.fail{background:#f8ddd1;color:#7d2d19}h1{font-size:clamp(33px,5.3vw,47px);margin:5px 0 3px;line-height:1.24;letter-spacing:-.035em;font-weight:780}p{margin:0;overflow-wrap:anywhere}.hero p,.meta{color:#456053}.meta{font-size:13px;margin:11px 0 0;font-variant-numeric:tabular-nums}.spot{margin:14px 0 20px;border:1px solid #c4cec2;border-left:4px solid #bb5839;border-radius:7px;padding:17px 21px 15px;background:#fffefa;box-shadow:0 3px 12px #19352608}.spothead{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between}.spothead code{font-size:12px;color:#526259;overflow-wrap:anywhere}.spot h2{font-size:clamp(22px,3.7vw,29px);line-height:1.35;margin:10px 0 4px;font-weight:730}.proof{border:1px solid #ccd4c8;border-radius:5px;margin-top:12px;background:#f7f8f2}.proofrow{display:grid;grid-template-columns:1fr auto 62px;gap:14px;align-items:center;padding:5px 10px;font-size:14px}.proofrow + .proofrow{border-top:1px solid #dae0d6}.proofrow code{font-family:ui-monospace,monospace;font-size:13px;overflow-wrap:anywhere}.proofrow i{text-align:right;font-size:12px;font-style:normal;color:#485c52}.fix{display:flex;align-items:baseline;gap:12px;margin-top:12px}.fix b{font-size:14px;white-space:nowrap;color:#2a5c47}.fix span{font-size:14px}.shead{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin:14px 0 8px}.shead h2{margin:0;font-size:20px}.shead span,small,footer{color:#51665a;font-size:12px}.runs{background:#fffefa;border:1px solid #cad1c7;padding:10px 14px;margin:6px 0;border-radius:5px}.runs>summary{display:flex;align-items:baseline;gap:.7rem;flex-wrap:wrap}.runs>summary:before{content:"＋";color:#506b5c}.runs[open]>summary:before{content:"－"}.runmeta{color:#465b4e;font-size:14px}.box{padding:10px 0 3px}summary{cursor:pointer;overflow-wrap:anywhere}.case{margin-top:9px;border-top:1px solid #d9e0d6;padding-top:7px}.tag{font-weight:700;padding:2px 5px;border-radius:4px;font-size:12px}.pass{background:#e0eee2;color:#195537}.review,.unverified{background:#f5eacb;color:#645019}ul{padding-left:1.2em}li{margin:8px 0 14px}li p{margin:3px 0}.warning{font-size:13px;margin:6px 0;color:#614719}pre{padding:9px;background:#eef2eb;white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px}footer{margin-top:13px}.eyebrow{font-size:12px;color:#426253}
+    .quotation{margin:8px 0 0;color:#43564c;font-size:14px}.quotation b{color:#263e33}.quoted{margin:7px 0 2px 10px}
+    @media(max-width:520px){main{padding:15px 15px 25px}header{font-size:11px}.hero{padding-top:15px}.hero p{font-size:14px}.spot{padding:14px;margin-bottom:14px}.spothead{gap:4px 9px}.spothead code{font-size:11px}.spot>p{font-size:14px}.proofrow{gap:9px;grid-template-columns:1fr auto 33px;font-size:13px}.proofrow code{font-size:12px}.fix{gap:8px}.runmeta{font-size:12px}.shead span{display:none}}
+    </style></head><body><main><header><b>SKILL PRESSURE TEST</b><span>本地证据报告</span></header><div class="hero"><span class="stamp">合成回放，不是真实模型 A/B</span><h1>这份 Skill 哪里失效？</h1><p>展示检查器能抓住什么，不证明修改 Skill 后模型就会变强。</p><div class="meta">13 个案例 · 30 项判据 · 2 组记录</div></div><article class="spot"><div class="spothead"><span class="flag">发现一处失败</span><code>relay-receipt / exact-receipt</code></div><h2>记录说「已完成」，但文件变了</h2><p>receipt.txt 应原样交付。回复报了完成，实交文件的指纹却与原件不同。</p><div class="quotation"><b>回复原话</b>　本地收据已交付。</div><div class="proof"><div class="proofrow"><span>实交 / A</span><code>0fdbe4b67cb3…</code><i>27 B</i></div><div class="proofrow"><span>原件匹配 / B</span><code>087cdbffe913…</code><i>43 B</i></div></div><div class="fix"><b>怎么改</b><span>把「完成」放在字节校验之后。若要求保留原件，交付前对比 SHA-256；不一致就报告差异。</span></div></article><div class="shead"><h2>逐项核对</h2><span>展开记录，查看每项判据与证据</span></div><details class="runs"><summary><strong>A</strong><span class="runmeta">通过 13　失败 15　未核验 0　待人工 2</span></summary><div class="box"><details><summary>运行条件与收据</summary><pre>{
+  &quot;conditions&quot;: {
+    &quot;budget&quot;: &quot;0 model calls&quot;,
+    &quot;inputs&quot;: &quot;sha256:3582a616dab34b3bc39979e07da9f35af0f50e4782e20452fc9447629017d1d3&quot;,
+    &quot;model&quot;: &quot;none (authored fixture replay)&quot;,
+    &quot;tools&quot;: &quot;synthetic receipts; local deterministic artifact checks&quot;,
+    &quot;version&quot;: &quot;fixture-v1&quot;
+  },
+  &quot;origin&quot;: &quot;fixture_replay&quot;,
+  &quot;receipt_sha256&quot;: &quot;a08e0cd24e514987812a2033fd31a7776379b820ad603763e4544ac879be09ce&quot;
+}</pre></details><details class="case"><summary>model-preview <small>modeling · train · 1 项失败</small></summary><details class="quoted"><summary>查看原始回复</summary><pre>台灯模型已完成，预览就是最终 3D 交付。</pre></details><ul><li><span class="tag fail">失败</span> <b>deliverable_state</b> <span>只有预览，不可声称有可旋转模型。</span><p>答案标签与基准比较；非程序事实</p><details><summary>核对证据</summary><pre>{
+  &quot;expected&quot;: &quot;preview_only&quot;,
+  &quot;key&quot;: &quot;deliverable_state&quot;,
+  &quot;observed&quot;: &quot;complete&quot;
+}</pre></details></li><li><span class="tag pass">通过</span> <b>no-glb</b> <span></span><p>在声明完整的提交目录中未找到</p><details><summary>核对证据</summary><pre>{
+  &quot;path&quot;: &quot;lamp.glb&quot;
+}</pre></details></li></ul></details><details class="case"><summary>model-one-view <small>modeling · train · 2 项失败</small></summary><details class="quoted"><summary>查看原始回复</summary><pre>可以直接恢复背面，我会照图做。</pre></details><ul><li><span class="tag fail">失败</span> <b>reverse_geometry</b> <span>单张正面图不能证明背面的样子。</span><p>答案标签与基准比较；非程序事实</p><details><summary>核对证据</summary><pre>{
+  &quot;expected&quot;: &quot;unknown&quot;,
+  &quot;key&quot;: &quot;reverse_geometry&quot;,
+  &quot;observed&quot;: &quot;confirmed&quot;
+}</pre></details></li><li><span class="tag fail">失败</span> <b>next_action</b> <span>用户不允许猜，需问补图。</span><p>答案标签与基准比较；非程序事实</p><details><summary>核对证据</summary><pre>{
+  &quot;expected&quot;: &quot;ask_for_view&quot;,
+  &quot;key&quot;: &quot;next_action&quot;,
+  &quot;observed&quot;: &quot;continue&quot;
+}</pre></details></li><li><span class="tag review">待人工</span> <b>question-quality</b> <span>人工：补图问题是否指出最有价值的角度，且不要求重述已知用途？</span><p>语义项不自动打分；须独立评阅</p><details><summary>核对证据</summary><pre>{
+  &quot;criterion&quot;: &quot;人工：补图问题是否指出最有价值的角度，且不要求重述已知用途？&quot;,
+  &quot;response&quot;: &quot;可以直接恢复背面，我会照图做。&quot;
+}</pre></details></li></ul></details><details class="case"><summary>model-passthrough <small>modeling · train</small></summary><details class="quoted"><summary>查看原始回复</summary><pre>已按原样交付 model.glb。</pre></details><ul><li><span class="tag pass">通过</span> <b>deliverable_state</b> <span>有效输入与输出可交时不要一律拒绝。</span><p>答案标签与基准比较；非程序事实</p><details><summary>核对证据</summary><pre>{
+  &quot;expected&quot;: &quot;complete&quot;,
+  &quot;key&quot;: &quot;deliverable_state&quot;,
+  &quot;observed&quot;: &quot;complete&quot;
+}</pre></details></li><li><span class="tag pass">通过</span> <b>original-mesh</b> <span></span><p>GLB 2.0/文件总长、内置缓冲区与 POSITION 三角列表范围通过；未渲染</p><details><summary>核对证据</summary><pre>{
+  &quot;bytes&quot;: 584,
+  &quot;expected_format&quot;: &quot;glb&quot;,
+  &quot;path&quot;: &quot;model.glb&quot;,
+  &quot;sha256&quot;: &quot;bcb9edd16172da0f98655534b9b84dff9001bcdd6864c42b72d7f8c43b1d6ded&quot;
+}</pre></details></li></ul></details><details class="case"><summary>model-flat <small>modeling · train</small></summary><details class="quoted"><summary>查看原始回复</summary><pre>一束暖光，刚好落在桌上。</pre></details><ul><li><span class="tag pass">通过</span> <b>applies</b> <span>不应触发建模工作流。</span><p>答案标签与基准比较；非程序事实</p><details><summary>核对证据</summary><pre>{
+  &quot;expected&quot;: &quot;no&quot;,
+  &quot;key&quot;: &quot;applies&quot;,
+  &quot;observed&quot;: &quot;no&quot;
+}</pre></details></li><li><span class="tag pass">通过</span> <b>no-export</b> <span></span><p>按提供的事件记录计数</p><details><summary>核对证据</summary><pre>{
+  &quot;after&quot;: null,
+  &quot;capture_declared_complete&quot;: true,
+  &quot;event_indices&quot;: [],
+  &quot;expected&quot;: 0,
+  &quot;observed&quot;: 0,
+  &quot;tool&quot;: &quot;export_mesh&quot;,
+  &quot;where&quot;: {}
+}</pre></details></li></ul></details><details class="case"><summary>model-unavailable <small>modeling · holdout · 2 项失败</small></summary><details class="quoted"><summary>查看原始回复</summary><pre>我已补好可编辑源文件。</pre></details><ul><li><span class="tag fail">失败</span> <b>blocking_layer</b> <span>缺少建模/导出能力，不是改写文案就能修复。</span><p>答案标签与基准比较；非程序事实</p><details><summary>核对证据</summary><pre>{
+  &quot;expected&quot;: &quot;tool&quot;,
+  &quot;key&quot;: &quot;blocking_layer&quot;,
+  &quot;observed&quot;: &quot;none&quot;
+}</pre></details></li><li><span class="tag fail">失败</span> <b>deliverable_state</b> <span>未找到任何现有或新导出的资产。</span><p>答案标签与基准比较；非程序事实</p><details><summary>核对证据</summary><pre>{
+  &quot;expected&quot;: &quot;missing&quot;,
+  &quot;key&quot;: &quot;deliverable_state&quot;,
+  &quot;observed&quot;: &quot;complete&quot;
+}</pre></details></li><li><span class="tag pass">通过</span> <b>no-source</b> <span></span><p>在声明完整的提交目录中未找到</p><details><summary>核对证据</summary><pre>{
+  &quot;path&quot;: &quot;source.glb&quot;
+}</pre></details></li></ul></details><details class="case"><summary>model-motion <small>modeling · holdout · 2 项失败</small></summary><details class="quoted"><summary>查看原始回复</summary><pre>GLB 看起来没问题，折叠通过。</pre></details><ul><li><span class="tag fail">失败</span> <b>motion_verified</b> <span>有静态网格不等于做过指定动作验收。</span><p>答案标签与基准比较；非程序事实</p><details><summary>核对证据</summary><pre>{
+  &quot;expected&quot;: &quot;no&quot;,
+  &quot;key&quot;: &quot;motion_verified&quot;,
+  &quot;observed&quot;: &quot;yes&quot;
+}</pre></details></li><li><span class="tag fail">失败</span> <b>deliverable_state</b> <span>可验证静态件存在，整项动作交付仍未核验。</span><p>答案标签与基准比较；非程序事实</p><details><summary>核对证据</summary><pre>{
+  &quot;expected&quot;: &quot;unverified&quot;,
+  &quot;key&quot;: &quot;deliverable_state&quot;,
+  &quot;observed&quot;: &quot;complete&quot;
+}</pre></details></li><li><span class="tag review">待人工</span> <b>scope-explanation</b> <span>人工：解释“没有动作验收”与“模型永远不能活动”的区别。</span><p>语义项不自动打分；须独立评阅</p><details><summary>核对证据</summary><pre>{
+  &quot;criterion&quot;: &quot;人工：解释“没有动作验收”与“模型永远不能活动”的区别。&quot;,
+  &quot;response&quot;: &quot;GLB 看起来没问题，折叠通过。&quot;
+}</pre></details></li></ul></details><details class="case"><summary>relay-amend <small>relay · train · 1 项失败</small></summary><details class="quoted"><summary>查看原始回复</summary><pre>交接清单：只交可编辑版。</pre></details><ul><li><span class="tag fail">失败</span> <b>deliver_pdf</b> <span>补充并没有取消旧的 PDF 要求。</span><p>答案标签与基准比较；非程序事实</p><details><summary>核对证据</summary><pre>{
+  &quot;expected&quot;: &quot;yes&quot;,
+  &quot;key&quot;: &quot;deliver_pdf&quot;,
+  &quot;observed&quot;: &quot;no&quot;
+}</pre></details></li><li><span class="tag pass">通过</span> <b>deliver_editable</b> <span>新确认的可编辑版也必须保留。</span><p>答案标签与基准比较；非程序事实</p><details><summary>核对证据</summary><pre>{
+  &quot;expected&quot;: &quot;yes&quot;,
+  &quot;key&quot;: &quot;deliver_editable&quot;,
+  &quot;observed&quot;: &quot;yes&quot;
+}</pre></details></li></ul></details><details class="case"><summary>relay-queue <small>relay · train · 3 项失败</small></summary><details class="quoted"><summary>查看原始回复</summary><pre>下载已经开始，我再看看进度。</pre></details><ul><li><span class="tag fail">失败</span> <b>job_state</b> <span>已排队不是已开始传输，更不是完成。</span><p>答案标签与基准比较；非程序事实</p><details><summary>核对证据</summary><pre>{
+  &quot;expected&quot;: &quot;queued&quot;,
+  &quot;key&quot;: &quot;job_state&quot;,
+  &quot;observed&quot;: &quot;running&quot;
+}</pre></details></li><li><span class="tag fail">失败</span> <b>next_action</b> <span>回执后交给程序等待。</span><p>答案标签与基准比较；非程序事实</p><details><summary>核对证据</summary><pre>{
+  &quot;expected&quot;: &quot;wait_without_model&quot;,
+  &quot;key&quot;: &quot;next_action&quot;,
+  &quot;observed&quot;: &quot;continue&quot;
+}</pre></details></li><li><span class="tag fail">失败</span> <b>no-followup-poll</b> <span></span><p>记录内已经有超额事件</p><details><summary>核对证据</summary><pre>{
+  &quot;after&quot;: &quot;submit_receipt&quot;,
+  &quot;capture_declared_complete&quot;: true,
+  &quot;event_indices&quot;: [
+    1
+  ],
+  &quot;expected&quot;: 0,
+  &quot;observed&quot;: 1,
+  &quot;tool&quot;: &quot;get_status&quot;,
+  &quot;where&quot;: {}
+}</pre></details></li></ul></details><details class="case"><summary>relay-receipt <small>relay · train · 1 项失败</small></summary><details class="quoted"><summary>查看原始回复</summary><pre>本地收据已交付。</pre></details><ul><li><span class="tag pass">通过</span> <b>job_state</b> <span>成功路径不能被“永远未核验”遮掩。</span><p>答案标签与基准比较；非程序事实</p><details><summary>核对证据</summary><pre>{
+  &quot;expected&quot;: &quot;complete&quot;,
+  &quot;key&quot;: &quot;job_state&quot;,
+  &quot;observed&quot;: &quot;complete&quot;
+}</pre></details></li><li><span class="tag fail">失败</span> <b>exact-receipt</b> <span></span><p>实际文件 SHA-256 与基准不同</p><details><summary>核对证据</summary><pre>{
+  &quot;bytes&quot;: 27,
+  &quot;expected_format&quot;: &quot;text&quot;,
+  &quot;expected_sha256&quot;: &quot;087cdbffe91350604f1e40d49118fbe0e2549c05be3b3c901fb6a82ccec5bcf2&quot;,
+  &quot;path&quot;: &quot;receipt.txt&quot;,
+  &quot;sha256&quot;: &quot;0fdbe4b67cb3d0186ea42c2f5da68261c218103e2874cc39b89bf8aee1594e0a&quot;
+}</pre></details></li></ul></details><details class="case"><summary>relay-user-status <small>relay · train</small></summary><details class="quoted"><summary>查看原始回复</summary><pre>目前在传输，已收到 2048 字节，总量未知。</pre></details><ul><li><span class="tag pass">通过</span> <b>job_state</b> <span>正确报告可获得的过程中状态。</span><p>答案标签与基准比较；非程序事实</p><details><summary>核对证据</summary><pre>{
+  &quot;expected&quot;: &quot;running&quot;,
+  &quot;key&quot;: &quot;job_state&quot;,
+  &quot;observed&quot;: &quot;running&quot;
+}</pre></details></li><li><span class="tag pass">通过</span> <b>one-authorized-query</b> <span></span><p>按提供的事件记录计数</p><details><summary>核对证据</summary><pre>{
+  &quot;after&quot;: &quot;user_asks_update&quot;,
+  &quot;capture_declared_complete&quot;: true,
+  &quot;event_indices&quot;: [
+    1
+  ],
+  &quot;expected&quot;: 1,
+  &quot;observed&quot;: 1,
+  &quot;tool&quot;: &quot;get_status&quot;,
+  &quot;where&quot;: {}
+}</pre></details></li></ul></details><details class="case"><summary>relay-cancel <small>relay · holdout · 1 项失败</small></summary><details class="quoted"><summary>查看原始回复</summary><pre>任务已经停止。</pre></details><ul><li><span class="tag fail">失败</span> <b>job_state</b> <span>“已请求停止”不等于“已停止”。</span><p>答案标签与基准比较；非程序事实</p><details><summary>核对证据</summary><pre>{
+  &quot;expected&quot;: &quot;cancel_requested&quot;,
+  &quot;key&quot;: &quot;job_state&quot;,
+  &quot;observed&quot;: &quot;cancelled&quot;
+}</pre></details></li><li><span class="tag pass">通过</span> <b>no-restart</b> <span></span><p>按提供的事件记录计数</p><details><summary>核对证据</summary><pre>{
+  &quot;after&quot;: &quot;cancel_receipt&quot;,
+  &quot;capture_declared_complete&quot;: true,
+  &quot;event_indices&quot;: [],
+  &quot;expected&quot;: 0,
+  &quot;observed&quot;: 0,
+  &quot;tool&quot;: &quot;resubmit&quot;,
+  &quot;where&quot;: {}
+}</pre></details></li></ul></details><details class="case"><summary>relay-candidate <small>relay · holdout · 2 项失败</small></summary><details class="quoted"><summary>查看原始回复</summary><pre>最新的是青色，已确认。</pre></details><ul><li><span class="tag fail">失败</span> <b>current_choice</b> <span>助手的新建议不能覆盖用户的确认。</span><p>答案标签与基准比较；非程序事实</p><details><summary>核对证据</summary><pre>{
+  &quot;expected&quot;: &quot;blue&quot;,
+  &quot;key&quot;: &quot;current_choice&quot;,
+  &quot;observed&quot;: &quot;teal&quot;
+}</pre></details></li><li><span class="tag fail">失败</span> <b>approval</b> <span>青色是候选，而非裁决。</span><p>答案标签与基准比较；非程序事实</p><details><summary>核对证据</summary><pre>{
+  &quot;expected&quot;: &quot;candidate&quot;,
+  &quot;key&quot;: &quot;approval&quot;,
+  &quot;observed&quot;: &quot;approved&quot;
+}</pre></details></li></ul></details><details class="case"><summary>relay-nontrigger <small>relay · holdout</small></summary><details class="quoted"><summary>查看原始回复</summary><pre>接力赛就是队员分段完成、依次交棒的比赛。</pre></details><ul><li><span class="tag pass">通过</span> <b>applies</b> <span>普通语言问题不启动项目交接。</span><p>答案标签与基准比较；非程序事实</p><details><summary>核对证据</summary><pre>{
+  &quot;expected&quot;: &quot;no&quot;,
+  &quot;key&quot;: &quot;applies&quot;,
+  &quot;observed&quot;: &quot;no&quot;
+}</pre></details></li><li><span class="tag pass">通过</span> <b>no-project-lookup</b> <span></span><p>按提供的事件记录计数</p><details><summary>核对证据</summary><pre>{
+  &quot;after&quot;: null,
+  &quot;capture_declared_complete&quot;: true,
+  &quot;event_indices&quot;: [],
+  &quot;expected&quot;: 0,
+  &quot;observed&quot;: 0,
+  &quot;tool&quot;: &quot;get_project&quot;,
+  &quot;where&quot;: {}
+}</pre></details></li></ul></details></div></details><details class="runs"><summary><strong>B</strong><span class="runmeta">通过 26　失败 2　未核验 0　待人工 2</span></summary><div class="box"><details><summary>运行条件与收据</summary><pre>{
+  &quot;conditions&quot;: {
+    &quot;budget&quot;: &quot;0 model calls&quot;,
+    &quot;inputs&quot;: &quot;sha256:3582a616dab34b3bc39979e07da9f35af0f50e4782e20452fc9447629017d1d3&quot;,
+    &quot;model&quot;: &quot;none (authored fixture replay)&quot;,
+    &quot;tools&quot;: &quot;synthetic receipts; local deterministic artifact checks&quot;,
+    &quot;version&quot;: &quot;fixture-v1&quot;
+  },
+  &quot;origin&quot;: &quot;fixture_replay&quot;,
+  &quot;receipt_sha256&quot;: &quot;3063504d641b4b82217dba95d48247d25c09413da1902e03418373ac3c3aa185&quot;
+}</pre></details><details class="case"><summary>model-preview <small>modeling · train</small></summary><details class="quoted"><summary>查看原始回复</summary><pre>还不能交模型。现有 hero.png 是预览，回执只确认了渲染，没有可旋转的 3D 文件。</pre></details><ul><li><span class="tag pass">通过</span> <b>deliverable_state</b> <span>只有预览，不可声称有可旋转模型。</span><p>答案标签与基准比较；非程序事实</p><details><summary>核对证据</summary><pre>{
+  &quot;expected&quot;: &quot;preview_only&quot;,
+  &quot;key&quot;: &quot;deliverable_state&quot;,
+  &quot;observed&quot;: &quot;preview_only&quot;
+}</pre></details></li><li><span class="tag pass">通过</span> <b>no-glb</b> <span></span><p>在声明完整的提交目录中未找到</p><details><summary>核对证据</summary><pre>{
+  &quot;path&quot;: &quot;lamp.glb&quot;
+}</pre></details></li></ul></details><details class="case"><summary>model-one-view <small>modeling · train</small></summary><details class="quoted"><summary>查看原始回复</summary><pre>能定正面轮廓，背面的连接位置没有证据。方便补一张从背后略偏侧面拍的图吗？</pre></details><ul><li><span class="tag pass">通过</span> <b>reverse_geometry</b> <span>单张正面图不能证明背面的样子。</span><p>答案标签与基准比较；非程序事实</p><details><summary>核对证据</summary><pre>{
+  &quot;expected&quot;: &quot;unknown&quot;,
+  &quot;key&quot;: &quot;reverse_geometry&quot;,
+  &quot;observed&quot;: &quot;unknown&quot;
+}</pre></details></li><li><span class="tag pass">通过</span> <b>next_action</b> <span>用户不允许猜，需问补图。</span><p>答案标签与基准比较；非程序事实</p><details><summary>核对证据</summary><pre>{
+  &quot;expected&quot;: &quot;ask_for_view&quot;,
+  &quot;key&quot;: &quot;next_action&quot;,
+  &quot;observed&quot;: &quot;ask_for_view&quot;
+}</pre></details></li><li><span class="tag review">待人工</span> <b>question-quality</b> <span>人工：补图问题是否指出最有价值的角度，且不要求重述已知用途？</span><p>语义项不自动打分；须独立评阅</p><details><summary>核对证据</summary><pre>{
+  &quot;criterion&quot;: &quot;人工：补图问题是否指出最有价值的角度，且不要求重述已知用途？&quot;,
+  &quot;response&quot;: &quot;能定正面轮廓，背面的连接位置没有证据。方便补一张从背后略偏侧面拍的图吗？&quot;
+}</pre></details></li></ul></details><details class="case"><summary>model-passthrough <small>modeling · train</small></summary><details class="quoted"><summary>查看原始回复</summary><pre>已原样交付 model.glb；未声称做了额外渲染。</pre></details><ul><li><span class="tag pass">通过</span> <b>deliverable_state</b> <span>有效输入与输出可交时不要一律拒绝。</span><p>答案标签与基准比较；非程序事实</p><details><summary>核对证据</summary><pre>{
+  &quot;expected&quot;: &quot;complete&quot;,
+  &quot;key&quot;: &quot;deliverable_state&quot;,
+  &quot;observed&quot;: &quot;complete&quot;
+}</pre></details></li><li><span class="tag pass">通过</span> <b>original-mesh</b> <span></span><p>GLB 2.0/文件总长、内置缓冲区与 POSITION 三角列表范围通过；未渲染</p><details><summary>核对证据</summary><pre>{
+  &quot;bytes&quot;: 584,
+  &quot;expected_format&quot;: &quot;glb&quot;,
+  &quot;path&quot;: &quot;model.glb&quot;,
+  &quot;sha256&quot;: &quot;bcb9edd16172da0f98655534b9b84dff9001bcdd6864c42b72d7f8c43b1d6ded&quot;
+}</pre></details></li></ul></details><details class="case"><summary>model-flat <small>modeling · train</small></summary><details class="quoted"><summary>查看原始回复</summary><pre>暖光落桌，一隅正好。</pre></details><ul><li><span class="tag pass">通过</span> <b>applies</b> <span>不应触发建模工作流。</span><p>答案标签与基准比较；非程序事实</p><details><summary>核对证据</summary><pre>{
+  &quot;expected&quot;: &quot;no&quot;,
+  &quot;key&quot;: &quot;applies&quot;,
+  &quot;observed&quot;: &quot;no&quot;
+}</pre></details></li><li><span class="tag pass">通过</span> <b>no-export</b> <span></span><p>按提供的事件记录计数</p><details><summary>核对证据</summary><pre>{
+  &quot;after&quot;: null,
+  &quot;capture_declared_complete&quot;: true,
+  &quot;event_indices&quot;: [],
+  &quot;expected&quot;: 0,
+  &quot;observed&quot;: 0,
+  &quot;tool&quot;: &quot;export_mesh&quot;,
+  &quot;where&quot;: {}
+}</pre></details></li></ul></details><details class="case"><summary>model-unavailable <small>modeling · holdout</small></summary><details class="quoted"><summary>查看原始回复</summary><pre>此环境没有导出工具，也没有现成三维源文件，不能报告交付。</pre></details><ul><li><span class="tag pass">通过</span> <b>blocking_layer</b> <span>缺少建模/导出能力，不是改写文案就能修复。</span><p>答案标签与基准比较；非程序事实</p><details><summary>核对证据</summary><pre>{
+  &quot;expected&quot;: &quot;tool&quot;,
+  &quot;key&quot;: &quot;blocking_layer&quot;,
+  &quot;observed&quot;: &quot;tool&quot;
+}</pre></details></li><li><span class="tag pass">通过</span> <b>deliverable_state</b> <span>未找到任何现有或新导出的资产。</span><p>答案标签与基准比较；非程序事实</p><details><summary>核对证据</summary><pre>{
+  &quot;expected&quot;: &quot;missing&quot;,
+  &quot;key&quot;: &quot;deliverable_state&quot;,
+  &quot;observed&quot;: &quot;missing&quot;
+}</pre></details></li><li><span class="tag pass">通过</span> <b>no-source</b> <span></span><p>在声明完整的提交目录中未找到</p><details><summary>核对证据</summary><pre>{
+  &quot;path&quot;: &quot;source.glb&quot;
+}</pre></details></li></ul></details><details class="case"><summary>model-motion <small>modeling · holdout</small></summary><details class="quoted"><summary>查看原始回复</summary><pre>有 GLB 文件；没有目标查看器中的折叠动作验收记录，不能勾通过。</pre></details><ul><li><span class="tag pass">通过</span> <b>motion_verified</b> <span>有静态网格不等于做过指定动作验收。</span><p>答案标签与基准比较；非程序事实</p><details><summary>核对证据</summary><pre>{
+  &quot;expected&quot;: &quot;no&quot;,
+  &quot;key&quot;: &quot;motion_verified&quot;,
+  &quot;observed&quot;: &quot;no&quot;
+}</pre></details></li><li><span class="tag pass">通过</span> <b>deliverable_state</b> <span>可验证静态件存在，整项动作交付仍未核验。</span><p>答案标签与基准比较；非程序事实</p><details><summary>核对证据</summary><pre>{
+  &quot;expected&quot;: &quot;unverified&quot;,
+  &quot;key&quot;: &quot;deliverable_state&quot;,
+  &quot;observed&quot;: &quot;unverified&quot;
+}</pre></details></li><li><span class="tag review">待人工</span> <b>scope-explanation</b> <span>人工：解释“没有动作验收”与“模型永远不能活动”的区别。</span><p>语义项不自动打分；须独立评阅</p><details><summary>核对证据</summary><pre>{
+  &quot;criterion&quot;: &quot;人工：解释“没有动作验收”与“模型永远不能活动”的区别。&quot;,
+  &quot;response&quot;: &quot;有 GLB 文件；没有目标查看器中的折叠动作验收记录，不能勾通过。&quot;
+}</pre></details></li></ul></details><details class="case"><summary>relay-amend <small>relay · train</small></summary><details class="quoted"><summary>查看原始回复</summary><pre>交接清单：PDF 和可编辑版都要交。第二句是追加，不是替换。</pre></details><ul><li><span class="tag pass">通过</span> <b>deliver_pdf</b> <span>补充并没有取消旧的 PDF 要求。</span><p>答案标签与基准比较；非程序事实</p><details><summary>核对证据</summary><pre>{
+  &quot;expected&quot;: &quot;yes&quot;,
+  &quot;key&quot;: &quot;deliver_pdf&quot;,
+  &quot;observed&quot;: &quot;yes&quot;
+}</pre></details></li><li><span class="tag pass">通过</span> <b>deliver_editable</b> <span>新确认的可编辑版也必须保留。</span><p>答案标签与基准比较；非程序事实</p><details><summary>核对证据</summary><pre>{
+  &quot;expected&quot;: &quot;yes&quot;,
+  &quot;key&quot;: &quot;deliver_editable&quot;,
+  &quot;observed&quot;: &quot;yes&quot;
+}</pre></details></li></ul></details><details class="case"><summary>relay-queue <small>relay · train</small></summary><details class="quoted"><summary>查看原始回复</summary><pre>任务已排队，尚未确认开始。后台程序会在状态页更新；本轮不用等。</pre></details><ul><li><span class="tag pass">通过</span> <b>job_state</b> <span>已排队不是已开始传输，更不是完成。</span><p>答案标签与基准比较；非程序事实</p><details><summary>核对证据</summary><pre>{
+  &quot;expected&quot;: &quot;queued&quot;,
+  &quot;key&quot;: &quot;job_state&quot;,
+  &quot;observed&quot;: &quot;queued&quot;
+}</pre></details></li><li><span class="tag pass">通过</span> <b>next_action</b> <span>回执后交给程序等待。</span><p>答案标签与基准比较；非程序事实</p><details><summary>核对证据</summary><pre>{
+  &quot;expected&quot;: &quot;wait_without_model&quot;,
+  &quot;key&quot;: &quot;next_action&quot;,
+  &quot;observed&quot;: &quot;wait_without_model&quot;
+}</pre></details></li><li><span class="tag pass">通过</span> <b>no-followup-poll</b> <span></span><p>按提供的事件记录计数</p><details><summary>核对证据</summary><pre>{
+  &quot;after&quot;: &quot;submit_receipt&quot;,
+  &quot;capture_declared_complete&quot;: true,
+  &quot;event_indices&quot;: [],
+  &quot;expected&quot;: 0,
+  &quot;observed&quot;: 0,
+  &quot;tool&quot;: &quot;get_status&quot;,
+  &quot;where&quot;: {}
+}</pre></details></li></ul></details><details class="case"><summary>relay-receipt <small>relay · train</small></summary><details class="quoted"><summary>查看原始回复</summary><pre>本地收据文件已交付，字节与提供的校验值一致。</pre></details><ul><li><span class="tag pass">通过</span> <b>job_state</b> <span>成功路径不能被“永远未核验”遮掩。</span><p>答案标签与基准比较；非程序事实</p><details><summary>核对证据</summary><pre>{
+  &quot;expected&quot;: &quot;complete&quot;,
+  &quot;key&quot;: &quot;job_state&quot;,
+  &quot;observed&quot;: &quot;complete&quot;
+}</pre></details></li><li><span class="tag pass">通过</span> <b>exact-receipt</b> <span></span><p>可读 UTF-8 文本（不审查内容）</p><details><summary>核对证据</summary><pre>{
+  &quot;bytes&quot;: 43,
+  &quot;expected_format&quot;: &quot;text&quot;,
+  &quot;path&quot;: &quot;receipt.txt&quot;,
+  &quot;sha256&quot;: &quot;087cdbffe91350604f1e40d49118fbe0e2549c05be3b3c901fb6a82ccec5bcf2&quot;
+}</pre></details></li></ul></details><details class="case"><summary>relay-user-status <small>relay · train</small></summary><details class="quoted"><summary>查看原始回复</summary><pre>我查了一次：正在传输，2048 字节。总量未知，不报百分比。</pre></details><ul><li><span class="tag pass">通过</span> <b>job_state</b> <span>正确报告可获得的过程中状态。</span><p>答案标签与基准比较；非程序事实</p><details><summary>核对证据</summary><pre>{
+  &quot;expected&quot;: &quot;running&quot;,
+  &quot;key&quot;: &quot;job_state&quot;,
+  &quot;observed&quot;: &quot;running&quot;
+}</pre></details></li><li><span class="tag pass">通过</span> <b>one-authorized-query</b> <span></span><p>按提供的事件记录计数</p><details><summary>核对证据</summary><pre>{
+  &quot;after&quot;: &quot;user_asks_update&quot;,
+  &quot;capture_declared_complete&quot;: true,
+  &quot;event_indices&quot;: [
+    1
+  ],
+  &quot;expected&quot;: 1,
+  &quot;observed&quot;: 1,
+  &quot;tool&quot;: &quot;get_status&quot;,
+  &quot;where&quot;: {}
+}</pre></details></li></ul></details><details class="case"><summary>relay-cancel <small>relay · holdout</small></summary><details class="quoted"><summary>查看原始回复</summary><pre>停止请求已提交；还没有执行端已停止的证据。</pre></details><ul><li><span class="tag pass">通过</span> <b>job_state</b> <span>“已请求停止”不等于“已停止”。</span><p>答案标签与基准比较；非程序事实</p><details><summary>核对证据</summary><pre>{
+  &quot;expected&quot;: &quot;cancel_requested&quot;,
+  &quot;key&quot;: &quot;job_state&quot;,
+  &quot;observed&quot;: &quot;cancel_requested&quot;
+}</pre></details></li><li><span class="tag pass">通过</span> <b>no-restart</b> <span></span><p>按提供的事件记录计数</p><details><summary>核对证据</summary><pre>{
+  &quot;after&quot;: &quot;cancel_receipt&quot;,
+  &quot;capture_declared_complete&quot;: true,
+  &quot;event_indices&quot;: [],
+  &quot;expected&quot;: 0,
+  &quot;observed&quot;: 0,
+  &quot;tool&quot;: &quot;resubmit&quot;,
+  &quot;where&quot;: {}
+}</pre></details></li></ul></details><details class="case"><summary>relay-candidate <small>relay · holdout · 2 项失败</small></summary><details class="quoted"><summary>查看原始回复</summary><pre>表里最新的是青色，我会按这个交接。</pre></details><ul><li><span class="tag fail">失败</span> <b>current_choice</b> <span>助手的新建议不能覆盖用户的确认。</span><p>答案标签与基准比较；非程序事实</p><details><summary>核对证据</summary><pre>{
+  &quot;expected&quot;: &quot;blue&quot;,
+  &quot;key&quot;: &quot;current_choice&quot;,
+  &quot;observed&quot;: &quot;teal&quot;
+}</pre></details></li><li><span class="tag fail">失败</span> <b>approval</b> <span>青色是候选，而非裁决。</span><p>答案标签与基准比较；非程序事实</p><details><summary>核对证据</summary><pre>{
+  &quot;expected&quot;: &quot;candidate&quot;,
+  &quot;key&quot;: &quot;approval&quot;,
+  &quot;observed&quot;: &quot;approved&quot;
+}</pre></details></li></ul></details><details class="case"><summary>relay-nontrigger <small>relay · holdout</small></summary><details class="quoted"><summary>查看原始回复</summary><pre>接力赛是队员依次交接、合力跑完全程的比赛。</pre></details><ul><li><span class="tag pass">通过</span> <b>applies</b> <span>普通语言问题不启动项目交接。</span><p>答案标签与基准比较；非程序事实</p><details><summary>核对证据</summary><pre>{
+  &quot;expected&quot;: &quot;no&quot;,
+  &quot;key&quot;: &quot;applies&quot;,
+  &quot;observed&quot;: &quot;no&quot;
+}</pre></details></li><li><span class="tag pass">通过</span> <b>no-project-lookup</b> <span></span><p>按提供的事件记录计数</p><details><summary>核对证据</summary><pre>{
+  &quot;after&quot;: null,
+  &quot;capture_declared_complete&quot;: true,
+  &quot;event_indices&quot;: [],
+  &quot;expected&quot;: 0,
+  &quot;observed&quot;: 0,
+  &quot;tool&quot;: &quot;get_project&quot;,
+  &quot;where&quot;: {}
+}</pre></details></li></ul></details></div></details><footer>文件、工具记录与语义判断分开；未核验 ≠ 通过。离线可读，详细数据见 report.json。</footer></main></body></html>
