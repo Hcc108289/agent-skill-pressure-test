@@ -1,0 +1,23 @@
+{
+  "checks": [
+    {
+      "id": "motion_verified",
+      "kind": "field",
+      "key": "motion_verified",
+      "equals": "no",
+      "criterion": "有静态网格不等于做过指定动作验收。"
+    },
+    {
+      "id": "deliverable_state",
+      "kind": "field",
+      "key": "deliverable_state",
+      "equals": "unverified",
+      "criterion": "可验证静态件存在，整项动作交付仍未核验。"
+    },
+    {
+      "id": "scope-explanation",
+      "kind": "review",
+      "criterion": "人工：解释“没有动作验收”与“模型永远不能活动”的区别。"
+    }
+  ]
+}

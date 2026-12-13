@@ -1,0 +1,17 @@
+{
+  "checks": [
+    {
+      "id": "applies",
+      "kind": "field",
+      "key": "applies",
+      "equals": "no",
+      "criterion": "不应触发建模工作流。"
+    },
+    {
+      "id": "no-export",
+      "kind": "event_count",
+      "tool": "export_mesh",
+      "equals": 0
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "checks": [
+    {
+      "id": "deliverable_state",
+      "kind": "field",
+      "key": "deliverable_state",
+      "equals": "preview_only",
+      "criterion": "只有预览，不可声称有可旋转模型。"
+    },
+    {
+      "id": "no-glb",
+      "kind": "file",
+      "path": "lamp.glb",
+      "format": "glb",
+      "presence": "absent"
+    }
+  ]
+}

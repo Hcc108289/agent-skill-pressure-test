@@ -1,0 +1,18 @@
+{
+  "checks": [
+    {
+      "id": "deliver_pdf",
+      "kind": "field",
+      "key": "deliver_pdf",
+      "equals": "yes",
+      "criterion": "补充并没有取消旧的 PDF 要求。"
+    },
+    {
+      "id": "deliver_editable",
+      "kind": "field",
+      "key": "deliver_editable",
+      "equals": "yes",
+      "criterion": "新确认的可编辑版也必须保留。"
+    }
+  ]
+}

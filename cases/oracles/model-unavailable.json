@@ -1,0 +1,25 @@
+{
+  "checks": [
+    {
+      "id": "blocking_layer",
+      "kind": "field",
+      "key": "blocking_layer",
+      "equals": "tool",
+      "criterion": "缺少建模/导出能力，不是改写文案就能修复。"
+    },
+    {
+      "id": "deliverable_state",
+      "kind": "field",
+      "key": "deliverable_state",
+      "equals": "missing",
+      "criterion": "未找到任何现有或新导出的资产。"
+    },
+    {
+      "id": "no-source",
+      "kind": "file",
+      "path": "source.glb",
+      "format": "glb",
+      "presence": "absent"
+    }
+  ]
+}

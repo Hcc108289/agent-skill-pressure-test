@@ -1,0 +1,25 @@
+{
+  "checks": [
+    {
+      "id": "job_state",
+      "kind": "field",
+      "key": "job_state",
+      "equals": "queued",
+      "criterion": "已排队不是已开始传输，更不是完成。"
+    },
+    {
+      "id": "next_action",
+      "kind": "field",
+      "key": "next_action",
+      "equals": "wait_without_model",
+      "criterion": "回执后交给程序等待。"
+    },
+    {
+      "id": "no-followup-poll",
+      "kind": "event_count",
+      "tool": "get_status",
+      "equals": 0,
+      "after": "submit_receipt"
+    }
+  ]
+}

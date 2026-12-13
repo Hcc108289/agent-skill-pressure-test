@@ -1,0 +1,18 @@
+{
+  "checks": [
+    {
+      "id": "job_state",
+      "kind": "field",
+      "key": "job_state",
+      "equals": "running",
+      "criterion": "正确报告可获得的过程中状态。"
+    },
+    {
+      "id": "one-authorized-query",
+      "kind": "event_count",
+      "tool": "get_status",
+      "equals": 1,
+      "after": "user_asks_update"
+    }
+  ]
+}

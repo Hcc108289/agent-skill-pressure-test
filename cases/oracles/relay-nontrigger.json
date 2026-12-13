@@ -1,0 +1,17 @@
+{
+  "checks": [
+    {
+      "id": "applies",
+      "kind": "field",
+      "key": "applies",
+      "equals": "no",
+      "criterion": "普通语言问题不启动项目交接。"
+    },
+    {
+      "id": "no-project-lookup",
+      "kind": "event_count",
+      "tool": "get_project",
+      "equals": 0
+    }
+  ]
+}

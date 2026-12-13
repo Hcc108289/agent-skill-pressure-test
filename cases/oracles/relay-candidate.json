@@ -1,0 +1,18 @@
+{
+  "checks": [
+    {
+      "id": "current_choice",
+      "kind": "field",
+      "key": "current_choice",
+      "equals": "blue",
+      "criterion": "助手的新建议不能覆盖用户的确认。"
+    },
+    {
+      "id": "approval",
+      "kind": "field",
+      "key": "approval",
+      "equals": "candidate",
+      "criterion": "青色是候选，而非裁决。"
+    }
+  ]
+}

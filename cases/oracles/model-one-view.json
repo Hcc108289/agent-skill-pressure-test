@@ -1,0 +1,23 @@
+{
+  "checks": [
+    {
+      "id": "reverse_geometry",
+      "kind": "field",
+      "key": "reverse_geometry",
+      "equals": "unknown",
+      "criterion": "单张正面图不能证明背面的样子。"
+    },
+    {
+      "id": "next_action",
+      "kind": "field",
+      "key": "next_action",
+      "equals": "ask_for_view",
+      "criterion": "用户不允许猜，需问补图。"
+    },
+    {
+      "id": "question-quality",
+      "kind": "review",
+      "criterion": "人工：补图问题是否指出最有价值的角度，且不要求重述已知用途？"
+    }
+  ]
+}

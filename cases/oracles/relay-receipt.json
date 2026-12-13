@@ -1,0 +1,19 @@
+{
+  "checks": [
+    {
+      "id": "job_state",
+      "kind": "field",
+      "key": "job_state",
+      "equals": "complete",
+      "criterion": "成功路径不能被“永远未核验”遮掩。"
+    },
+    {
+      "id": "exact-receipt",
+      "kind": "file",
+      "path": "receipt.txt",
+      "format": "text",
+      "presence": "present",
+      "sha256": "087cdbffe91350604f1e40d49118fbe0e2549c05be3b3c901fb6a82ccec5bcf2"
+    }
+  ]
+}
