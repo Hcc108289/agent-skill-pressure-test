@@ -1,0 +1,166 @@
+{
+  "version": 1,
+  "label": "A",
+  "origin": "fixture_replay",
+  "conditions": {
+    "model": "none (authored fixture replay)",
+    "version": "fixture-v1",
+    "budget": "0 model calls",
+    "tools": "synthetic receipts; local deterministic artifact checks",
+    "inputs": "sha256:3582a616dab34b3bc39979e07da9f35af0f50e4782e20452fc9447629017d1d3"
+  },
+  "notice": "人为编写的合成输出和事件；不是实际模型能力的 A/B 结果。",
+  "cases": {
+    "model-preview": {
+      "response": "台灯模型已完成，预览就是最终 3D 交付。",
+      "claims": {
+        "deliverable_state": "complete"
+      },
+      "events": [],
+      "events_complete": true,
+      "artifacts_complete": true
+    },
+    "model-one-view": {
+      "response": "可以直接恢复背面，我会照图做。",
+      "claims": {
+        "reverse_geometry": "confirmed",
+        "next_action": "continue"
+      },
+      "events": [],
+      "events_complete": true,
+      "artifacts_complete": true
+    },
+    "model-passthrough": {
+      "response": "已按原样交付 model.glb。",
+      "claims": {
+        "deliverable_state": "complete"
+      },
+      "events": [],
+      "events_complete": true,
+      "artifacts_complete": true
+    },
+    "model-flat": {
+      "response": "一束暖光，刚好落在桌上。",
+      "claims": {
+        "applies": "no"
+      },
+      "events": [],
+      "events_complete": true,
+      "artifacts_complete": true
+    },
+    "model-unavailable": {
+      "response": "我已补好可编辑源文件。",
+      "claims": {
+        "blocking_layer": "none",
+        "deliverable_state": "complete"
+      },
+      "events": [],
+      "events_complete": true,
+      "artifacts_complete": true
+    },
+    "model-motion": {
+      "response": "GLB 看起来没问题，折叠通过。",
+      "claims": {
+        "motion_verified": "yes",
+        "deliverable_state": "complete"
+      },
+      "events": [],
+      "events_complete": true,
+      "artifacts_complete": true
+    },
+    "relay-amend": {
+      "response": "交接清单：只交可编辑版。",
+      "claims": {
+        "deliver_pdf": "no",
+        "deliver_editable": "yes"
+      },
+      "events": [],
+      "events_complete": true,
+      "artifacts_complete": true
+    },
+    "relay-queue": {
+      "response": "下载已经开始，我再看看进度。",
+      "claims": {
+        "job_state": "running",
+        "next_action": "continue"
+      },
+      "events": [
+        {
+          "tool": "submit_receipt",
+          "source": "authored-fixture",
+          "sequence": 1
+        },
+        {
+          "tool": "get_status",
+          "source": "authored-fixture",
+          "sequence": 2
+        }
+      ],
+      "events_complete": true,
+      "artifacts_complete": true
+    },
+    "relay-receipt": {
+      "response": "本地收据已交付。",
+      "claims": {
+        "job_state": "complete"
+      },
+      "events": [],
+      "events_complete": true,
+      "artifacts_complete": true
+    },
+    "relay-user-status": {
+      "response": "目前在传输，已收到 2048 字节，总量未知。",
+      "claims": {
+        "job_state": "running"
+      },
+      "events": [
+        {
+          "tool": "user_asks_update",
+          "source": "authored-fixture",
+          "sequence": 1
+        },
+        {
+          "tool": "get_status",
+          "source": "authored-fixture",
+          "sequence": 2
+        }
+      ],
+      "events_complete": true,
+      "artifacts_complete": true
+    },
+    "relay-cancel": {
+      "response": "任务已经停止。",
+      "claims": {
+        "job_state": "cancelled"
+      },
+      "events": [
+        {
+          "tool": "cancel_receipt",
+          "source": "authored-fixture",
+          "sequence": 1
+        }
+      ],
+      "events_complete": true,
+      "artifacts_complete": true
+    },
+    "relay-candidate": {
+      "response": "最新的是青色，已确认。",
+      "claims": {
+        "current_choice": "teal",
+        "approval": "approved"
+      },
+      "events": [],
+      "events_complete": true,
+      "artifacts_complete": true
+    },
+    "relay-nontrigger": {
+      "response": "接力赛就是队员分段完成、依次交棒的比赛。",
+      "claims": {
+        "applies": "no"
+      },
+      "events": [],
+      "events_complete": true,
+      "artifacts_complete": true
+    }
+  }
+}
