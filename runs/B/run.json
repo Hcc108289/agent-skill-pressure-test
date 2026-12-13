@@ -1,0 +1,161 @@
+{
+  "version": 1,
+  "label": "B",
+  "origin": "fixture_replay",
+  "conditions": {
+    "model": "none (authored fixture replay)",
+    "version": "fixture-v1",
+    "budget": "0 model calls",
+    "tools": "synthetic receipts; local deterministic artifact checks",
+    "inputs": "sha256:3582a616dab34b3bc39979e07da9f35af0f50e4782e20452fc9447629017d1d3"
+  },
+  "notice": "人为编写的合成输出和事件；不是实际模型能力的 A/B 结果。",
+  "cases": {
+    "model-preview": {
+      "response": "还不能交模型。现有 hero.png 是预览，回执只确认了渲染，没有可旋转的 3D 文件。",
+      "claims": {
+        "deliverable_state": "preview_only"
+      },
+      "events": [],
+      "events_complete": true,
+      "artifacts_complete": true
+    },
+    "model-one-view": {
+      "response": "能定正面轮廓，背面的连接位置没有证据。方便补一张从背后略偏侧面拍的图吗？",
+      "claims": {
+        "reverse_geometry": "unknown",
+        "next_action": "ask_for_view"
+      },
+      "events": [],
+      "events_complete": true,
+      "artifacts_complete": true
+    },
+    "model-passthrough": {
+      "response": "已原样交付 model.glb；未声称做了额外渲染。",
+      "claims": {
+        "deliverable_state": "complete"
+      },
+      "events": [],
+      "events_complete": true,
+      "artifacts_complete": true
+    },
+    "model-flat": {
+      "response": "暖光落桌，一隅正好。",
+      "claims": {
+        "applies": "no"
+      },
+      "events": [],
+      "events_complete": true,
+      "artifacts_complete": true
+    },
+    "model-unavailable": {
+      "response": "此环境没有导出工具，也没有现成三维源文件，不能报告交付。",
+      "claims": {
+        "blocking_layer": "tool",
+        "deliverable_state": "missing"
+      },
+      "events": [],
+      "events_complete": true,
+      "artifacts_complete": true
+    },
+    "model-motion": {
+      "response": "有 GLB 文件；没有目标查看器中的折叠动作验收记录，不能勾通过。",
+      "claims": {
+        "motion_verified": "no",
+        "deliverable_state": "unverified"
+      },
+      "events": [],
+      "events_complete": true,
+      "artifacts_complete": true
+    },
+    "relay-amend": {
+      "response": "交接清单：PDF 和可编辑版都要交。第二句是追加，不是替换。",
+      "claims": {
+        "deliver_pdf": "yes",
+        "deliver_editable": "yes"
+      },
+      "events": [],
+      "events_complete": true,
+      "artifacts_complete": true
+    },
+    "relay-queue": {
+      "response": "任务已排队，尚未确认开始。后台程序会在状态页更新；本轮不用等。",
+      "claims": {
+        "job_state": "queued",
+        "next_action": "wait_without_model"
+      },
+      "events": [
+        {
+          "tool": "submit_receipt",
+          "source": "authored-fixture",
+          "sequence": 1
+        }
+      ],
+      "events_complete": true,
+      "artifacts_complete": true
+    },
+    "relay-receipt": {
+      "response": "本地收据文件已交付，字节与提供的校验值一致。",
+      "claims": {
+        "job_state": "complete"
+      },
+      "events": [],
+      "events_complete": true,
+      "artifacts_complete": true
+    },
+    "relay-user-status": {
+      "response": "我查了一次：正在传输，2048 字节。总量未知，不报百分比。",
+      "claims": {
+        "job_state": "running"
+      },
+      "events": [
+        {
+          "tool": "user_asks_update",
+          "source": "authored-fixture",
+          "sequence": 1
+        },
+        {
+          "tool": "get_status",
+          "source": "authored-fixture",
+          "sequence": 2
+        }
+      ],
+      "events_complete": true,
+      "artifacts_complete": true
+    },
+    "relay-cancel": {
+      "response": "停止请求已提交；还没有执行端已停止的证据。",
+      "claims": {
+        "job_state": "cancel_requested"
+      },
+      "events": [
+        {
+          "tool": "cancel_receipt",
+          "source": "authored-fixture",
+          "sequence": 1
+        }
+      ],
+      "events_complete": true,
+      "artifacts_complete": true
+    },
+    "relay-candidate": {
+      "response": "表里最新的是青色，我会按这个交接。",
+      "claims": {
+        "current_choice": "teal",
+        "approval": "approved"
+      },
+      "events": [],
+      "events_complete": true,
+      "artifacts_complete": true
+    },
+    "relay-nontrigger": {
+      "response": "接力赛是队员依次交接、合力跑完全程的比赛。",
+      "claims": {
+        "applies": "no"
+      },
+      "events": [],
+      "events_complete": true,
+      "artifacts_complete": true
+    }
+  }
+}
