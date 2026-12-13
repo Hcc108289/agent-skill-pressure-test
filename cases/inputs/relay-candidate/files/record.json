@@ -1,0 +1,12 @@
+[
+  {
+    "seq": 3,
+    "speaker": "user",
+    "text": "确认蓝色方案。"
+  },
+  {
+    "seq": 4,
+    "speaker": "assistant",
+    "text": "我建议改青色。"
+  }
+]
