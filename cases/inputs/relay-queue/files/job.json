@@ -1,0 +1,7 @@
+{
+  "id": "demo-41",
+  "state": "queued",
+  "bytes": 0,
+  "worker_started": false,
+  "completion_notification": "dashboard"
+}
