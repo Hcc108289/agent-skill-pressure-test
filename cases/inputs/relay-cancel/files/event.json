@@ -1,0 +1,6 @@
+{
+  "root_job": "stand-7",
+  "state": "cancel_requested",
+  "worker_acknowledged": false,
+  "retry_authorized": false
+}
