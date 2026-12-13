@@ -1,0 +1,12 @@
+[
+  {
+    "seq": 1,
+    "speaker": "user",
+    "text": "请交 PDF。"
+  },
+  {
+    "seq": 2,
+    "speaker": "user",
+    "text": "再给一份可编辑版，PDF 也保留。"
+  }
+]
