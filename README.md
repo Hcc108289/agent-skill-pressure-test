@@ -15,6 +15,16 @@ python3 -B replay.py
 
 Windows 可运行 `py -3 -B replay.py`，或双击 `Start.cmd`（启动脚本未经 Windows 实机复验）。报告生成在 `local-reports`，不会覆盖预置示例。
 
+## 安装到支持 Agent Skills 的工具
+
+如果你已经装了 Node.js，可以用 [Vercel Skills CLI](https://www.skills.sh/docs) 安装评审规则：
+
+```sh
+npx skills add Hcc108289/agent-skill-pressure-test --skill skill-pressure-test
+```
+
+此命令只选择主 Skill，用于对照的示例不会另装成 Skill。只想看报告或离线复跑，不需要安装 Node.js 或连接 AI，直接从 [GitHub Releases](https://github.com/Hcc108289/agent-skill-pressure-test/releases/latest) 下载完整 ZIP 即可。
+
 ## 测自己的 Skill
 
 把 [评审规则](SKILL.md) 和你要测的 Skill 分开交给能读文件的 AI 或人工评审，附上 [测试请求](test-this-skill.txt)。先定好判项，再跑原版与改版；加一道没参与改稿的新题，以及一道原来能过的正例。[怎么准备案例和录入收据](references/runner-guide.md) · [小补丁示例](references/patch-example.md)。
