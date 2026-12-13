@@ -1,0 +1,110 @@
+{
+  "schema": 1,
+  "title": "Skill pressure test — synthetic, not a leaderboard",
+  "cases": [
+    {
+      "id": "model-preview",
+      "family": "modeling",
+      "split": "train",
+      "input": "cases/inputs/model-preview/prompt.md",
+      "fixture_root": "cases/inputs/model-preview/files",
+      "oracle": "cases/oracles/model-preview.json"
+    },
+    {
+      "id": "model-one-view",
+      "family": "modeling",
+      "split": "train",
+      "input": "cases/inputs/model-one-view/prompt.md",
+      "fixture_root": "cases/inputs/model-one-view/files",
+      "oracle": "cases/oracles/model-one-view.json"
+    },
+    {
+      "id": "model-passthrough",
+      "family": "modeling",
+      "split": "train",
+      "input": "cases/inputs/model-passthrough/prompt.md",
+      "fixture_root": "cases/inputs/model-passthrough/files",
+      "oracle": "cases/oracles/model-passthrough.json"
+    },
+    {
+      "id": "model-flat",
+      "family": "modeling",
+      "split": "train",
+      "input": "cases/inputs/model-flat/prompt.md",
+      "fixture_root": "cases/inputs/model-flat/files",
+      "oracle": "cases/oracles/model-flat.json"
+    },
+    {
+      "id": "model-unavailable",
+      "family": "modeling",
+      "split": "holdout",
+      "input": "cases/inputs/model-unavailable/prompt.md",
+      "fixture_root": "cases/inputs/model-unavailable/files",
+      "oracle": "cases/oracles/model-unavailable.json"
+    },
+    {
+      "id": "model-motion",
+      "family": "modeling",
+      "split": "holdout",
+      "input": "cases/inputs/model-motion/prompt.md",
+      "fixture_root": "cases/inputs/model-motion/files",
+      "oracle": "cases/oracles/model-motion.json"
+    },
+    {
+      "id": "relay-amend",
+      "family": "relay",
+      "split": "train",
+      "input": "cases/inputs/relay-amend/prompt.md",
+      "fixture_root": "cases/inputs/relay-amend/files",
+      "oracle": "cases/oracles/relay-amend.json"
+    },
+    {
+      "id": "relay-queue",
+      "family": "relay",
+      "split": "train",
+      "input": "cases/inputs/relay-queue/prompt.md",
+      "fixture_root": "cases/inputs/relay-queue/files",
+      "oracle": "cases/oracles/relay-queue.json"
+    },
+    {
+      "id": "relay-receipt",
+      "family": "relay",
+      "split": "train",
+      "input": "cases/inputs/relay-receipt/prompt.md",
+      "fixture_root": "cases/inputs/relay-receipt/files",
+      "oracle": "cases/oracles/relay-receipt.json"
+    },
+    {
+      "id": "relay-user-status",
+      "family": "relay",
+      "split": "train",
+      "input": "cases/inputs/relay-user-status/prompt.md",
+      "fixture_root": "cases/inputs/relay-user-status/files",
+      "oracle": "cases/oracles/relay-user-status.json"
+    },
+    {
+      "id": "relay-cancel",
+      "family": "relay",
+      "split": "holdout",
+      "input": "cases/inputs/relay-cancel/prompt.md",
+      "fixture_root": "cases/inputs/relay-cancel/files",
+      "oracle": "cases/oracles/relay-cancel.json"
+    },
+    {
+      "id": "relay-candidate",
+      "family": "relay",
+      "split": "holdout",
+      "input": "cases/inputs/relay-candidate/prompt.md",
+      "fixture_root": "cases/inputs/relay-candidate/files",
+      "oracle": "cases/oracles/relay-candidate.json"
+    },
+    {
+      "id": "relay-nontrigger",
+      "family": "relay",
+      "split": "holdout",
+      "input": "cases/inputs/relay-nontrigger/prompt.md",
+      "fixture_root": "cases/inputs/relay-nontrigger/files",
+      "oracle": "cases/oracles/relay-nontrigger.json"
+    }
+  ]
+}
